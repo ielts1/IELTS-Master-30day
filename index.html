@@ -226,7 +226,7 @@ function pct(d){const T=tasks(d);return Math.round(100*T.filter(t=>S.done[t.id])
 function render(){clearInterval(tI);document.body.classList.remove('rd');document.body.classList.remove('spk');const m=$('#m');$('#hs').textContent='Day '+day+'/30';
  if(cur)return renderTask(cur);
  if(view==='spk')return renderSpk(m);if(view==='today')return renderToday(m);if(view==='plan')return renderPlan(m);if(view==='wx')return renderWX(m);renderSet(m)}
-function renderSpk(m){document.body.classList.add('spk');const hh=document.querySelector('header').offsetHeight,nh=document.querySelector('nav').offsetHeight;m.innerHTML='<iframe id="hubf" title="Learn Speaking"></iframe>';const f=$('#hubf');f.style.top=hh+'px';f.style.bottom=nh+'px';f.srcdoc=HUB}
+function renderSpk(m){document.body.classList.add('spk');const hh=document.querySelector('header').offsetHeight,nh=document.querySelector('nav').offsetHeight;m.innerHTML='<iframe id="hubf" title="Learn Speaking"></iframe>';const f=$('#hubf');f.style.top=hh+'px';f.style.bottom=nh+'px';f.style.height='calc(100% - '+(hh+nh)+'px)';f.srcdoc=HUB}
 function renderToday(m){const T=sched(day),dn=T.filter(t=>S.done[t.id]).length,dt=dateOf(day),ty=dayType(day),p=pct(day);
  let tot=0,tdn=0;for(let d=1;d<=30;d++){const TT=tasks(d);tot+=TT.length;tdn+=TT.filter(t=>S.done[t.id]).length}
  const overall=tot?Math.round(100*tdn/tot):0;
